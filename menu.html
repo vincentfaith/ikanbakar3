@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menu Lengkap | Ikan Bakar Kunak</title>
+    
+    <!-- Meta Tags Penting untuk SEO & Media Sosial -->
+    <meta name="description" content="Nikmati hidangan Ikan Bakar Kunak yang segar dari jeti. Lihat menu lengkap kami daripada Set Family, Tomyam Series, Butter Series hingga Mee Series di sini.">
+    <meta name="keywords" content="ikan bakar kunak, makanan laut sabah, seafood kunak, menu ikan bakar, restoran kunak, tempat makan menarik kunak">
+    <meta property="og:title" content="Menu Lengkap | Ikan Bakar Kunak">
+    <meta property="og:description" content="Hidangan laut segar dari jeti Kunak, Sabah. Pilih menu kegemaran anda dan tempah terus melalui WhatsApp.">
+    <meta property="og:type" content="website">
+
+    <!-- Tailwind CDN dengan Konfigurasi Font (Style Berfungsi Serta-merta) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,700&family=Plus+Jakarta+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #0c0c0c; color: #ffffff; overflow-x: hidden; }
+        .font-serif { font-family: 'Playfair Display', serif; }
+        .accent-orange { color: #d35400; }
+        .bg-accent { background-color: #d35400; }
+        .card-dark { background-color: #161616; border: 1px solid #2a2a2a; transition: all 0.3s ease; }
+        .card-dark:hover { border-color: #d35400; transform: translateY(-5px); box-shadow: 0 10px 30px -10px rgba(211, 84, 0, 0.3); }
+        
+        #cart-items::-webkit-scrollbar { width: 4px; }
+        #cart-items::-webkit-scrollbar-thumb { background: #d35400; border-radius: 10px; }
+        
+        .menu-category-title {
+            position: relative;
+            display: inline-block;
+            margin-bottom: 2rem;
+        }
+        .menu-category-title::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 50%;
+            height: 2px;
+            background: #d35400;
+        }
+
+        #mobile-menu {
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            opacity: 0;
+            pointer-events: none;
+            transform: translateY(-20px);
+        }
+        #mobile-menu.active {
+            opacity: 1;
+            pointer-events: auto;
+            transform: translateY(0);
+        }
+    </style>
+
+    <!-- JSON-LD Schema Markup untuk SEO Lokal Google -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Restaurant",
+      "name": "Ikan Bakar Kunak",
+      "description": "Restoran yang menyajikan hidangan ikan bakar dan makanan laut segar terus dari jeti Kunak, Sabah.",
+      "servesCuisine": "Seafood, Malaysian",
+      "priceRange": "RM",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Kunak",
+        "addressRegion": "Sabah",
+        "addressCountry": "MY"
+      }
+    }
+    </script>
+</head>
+<body>
+
+    <!-- Overlays -->
+    <div id="cart-overlay" onclick="toggleCart()" class="fixed inset-0 bg-black/60 z-[55] hidden backdrop-blur-sm"></div>
+    <div id="menu-overlay" onclick="toggleMenu()" class="fixed inset-0 bg-black/60 z-[45] hidden backdrop-blur-sm"></div>
+
+<!-- Struktur Navigasi Semantik -->
+<nav class="fixed w-full z-[50] bg-transparent backdrop-blur-md border-b border-white/10 px-6 md:px-12 py-5 flex justify-between items-center">
+    <!-- Logo (Sudah sedia transparent sebab tiada background class) -->
+    <a href="index.html" class="flex items-center gap-2">
+         <img src="logoiknbakar.PNG" alt="Logo" class="h-24 md:h-32 w-auto object-contain transition-transform duration-300 group-hover:scale-105">
+    </a>
+    <!-- Desktop Menu -->
+    <div class="hidden md:flex gap-10 text-[11px] font-bold uppercase tracking-[0.2em]">
+        <a href="index.html" class="hover:text-orange-500 transition-colors">Home</a>
+        <a href="menu.html" class="text-orange-500">Menu</a>
+        <a href="about.html" class="hover:text-orange-500 transition-colors">Experience</a>
+        <a href="contact.html" class="hover:text-orange-500 transition-colors">Contact</a>
+    </div>
+
+    <div class="flex items-center gap-4">
+        <!-- Cart Button -->
+        <button onclick="toggleCart()" class="relative p-2.5 bg-white/5 border border-white/10 rounded-full hover:bg-orange-500 transition group" aria-label="Buka Bakul">
+            <span id="cart-count" class="absolute -top-1 -right-1 bg-accent text-[10px] w-5 h-5 flex items-center justify-center rounded-full border-2 border-black font-bold">0</span>
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+        </button>
+        
+        <!-- Toggle Menu Button (Transparent) -->
+        <button onclick="toggleMenu()" class="md:hidden p-2 bg-transparent text-white" aria-label="Buka Menu Navigasi">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+        </button>
+    </div>
+
+    <!-- Mobile Menu (Dibuat transparent separuh / half transparent dengan bg-black/50) -->
+    <div id="mobile-menu" class="absolute top-full left-0 w-full bg-black/50 backdrop-blur-md border-b border-white/10 p-8 flex flex-col gap-6 text-center md:hidden">
+        <a href="index.html" class="hover:text-orange-500 transition-colors">Home</a>
+        <a href="menu.html" class="text-orange-500">Menu</a>
+        <a href="about.html" class="hover:text-orange-500 transition-colors">Experience</a>
+        <a href="contact.html" class="hover:text-orange-500 transition-colors">Contact</a>
+    </div>
+</nav>
+
+    <!-- Panel Bakul Pesanan Semantik (Aside) -->
+    <aside id="cart-panel" class="fixed top-0 right-0 h-full w-full md:w-[420px] bg-[#0f0f0f] z-[60] shadow-2xl transform translate-x-full transition-transform duration-500 border-l border-white/10">
+        <div class="p-8 h-full flex flex-col">
+            <div class="flex justify-between items-center mb-10">
+                <h2 class="text-3xl font-serif italic text-white">Bakul <span class="accent-orange not-italic">Pesanan</span></h2>
+                <button onclick="toggleCart()" class="text-2xl" aria-label="Tutup Bakul">&times;</button>
+            </div>
+            
+            <div id="cart-items" class="flex-1 overflow-y-auto space-y-4"></div>
+            
+            <div class="border-t border-white/10 pt-6 mt-6">
+                <div class="flex justify-between mb-6">
+                    <span class="text-gray-400 uppercase text-[10px] tracking-widest">Total</span>
+                    <span id="cart-total" class="text-2xl font-bold font-serif text-white">RM 0.00</span>
+                </div>
+                <button onclick="checkout()" class="w-full bg-accent py-5 rounded-full font-bold uppercase text-[10px] tracking-widest hover:bg-orange-600 transition-colors">
+                Sahkan Tempahan
+                </button>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Kandungan Menu Utama Semantik -->
+    <main class="pt-40 pb-20 px-6 md:px-20 min-h-screen">
+        <div class="text-center mb-24">
+            <span class="accent-orange text-[10px] uppercase tracking-[0.5em] font-bold">Fresh From Kunak Jetty</span>
+            <h1 class="text-5xl md:text-8xl font-serif mb-6 italic mt-4">Menu <span class="accent-orange not-italic">Lengkap</span></h1>
+        </div>
+
+        <div id="menu-container"></div>
+
+        <!-- SEKSYEN IKAN BAKAR FAMILY SET -->
+        <section class="mb-24 max-w-7xl mx-auto px-4">
+            <h2 class="menu-category-title text-3xl font-serif italic text-white mb-12">
+                Ikan Bakar Family <span class="accent-orange not-italic">Set</span>
+            </h2>
+            <div id="ikan-bakar-container" class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Kad Ikan Bakar akan masuk di sini secara dinamik via JS -->
+            </div>
+        </section>
+
+        <!-- SEKSYEN NASI & SAMBAL -->
+        <section class="mb-24 max-w-7xl mx-auto bg-white/5 p-10 rounded-3xl">
+            <h2 class="text-2xl font-serif italic mb-6">Nasi & <span class="accent-orange not-italic">Sambal</span></h2>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <button onclick="addToCart('Nasi Kosong', 2.00)" class="text-left p-4 bg-black/40 rounded-xl hover:border hover:border-orange-500/40 transition-all">
+                    <p class="text-[10px] text-gray-500 uppercase">Nasi Kosong</p>
+                    <p class="font-bold">RM 2.00</p>
+                </button>
+                <button onclick="addToCart('Sambal Cicah', 2.00)" class="text-left p-4 bg-black/40 rounded-xl hover:border hover:border-orange-500/40 transition-all">
+                    <p class="text-[10px] text-gray-500 uppercase">Sambal Cicah</p>
+                    <p class="font-bold">RM 2.00</p>
+                </button>
+                <button onclick="addToCart('Sayur Sahaja', 1.50)" class="text-left p-4 bg-black/40 rounded-xl hover:border hover:border-orange-500/40 transition-all">
+                    <p class="text-[10px] text-gray-500 uppercase">Sayur Sahaja</p>
+                    <p class="font-bold">RM 1.50</p>
+                </button>
+                <button onclick="addToCart('Nasi Putih + Sayur', 3.00)" class="text-left p-4 bg-black/40 rounded-xl border border-orange-500/20 hover:border-orange-500/50 transition-all">
+                    <p class="text-[10px] text-gray-500 uppercase">Set Nasi+Sayur</p>
+                    <p class="font-bold">RM 3.00</p>
+                </button>
+            </div>
+        </section>
+
+        <!-- SEKSYEN MEE SERIES -->
+        <section class="mb-24 max-w-7xl mx-auto px-4">
+            <h2 class="menu-category-title text-3xl font-serif italic text-white mb-12">
+                Mee <span class="accent-orange not-italic">Series</span>
+            </h2>
+            <div id="mee-series-container" class="grid grid-cols-1 md:grid-cols-2 gap-x-16 gap-y-12"></div>
+        </section>
+
+        <!-- SEKSYEN TOMYAM SERIES -->
+        <section class="mb-24 max-w-7xl mx-auto">
+            <h2 class="menu-category-title text-3xl font-serif italic text-white">Tomyam <span class="accent-orange not-italic">Series</span></h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="card-dark p-6 rounded-2xl flex justify-between items-center">
+                    <div><h3 class="font-bold text-sm">Tomyam Ayam</h3><p class="text-[10px] text-orange-500">RM 11.00</p></div>
+                    <button onclick="addToCart('Tomyam Ayam', 11.00)" class="w-8 h-8 bg-white text-black rounded-full font-bold hover:bg-orange-500 hover:text-white transition-colors">+</button>
+                </div>
+                <div class="card-dark p-6 rounded-2xl flex justify-between items-center">
+                    <div><h3 class="font-bold text-sm">Tomyam Udang</h3><p class="text-[10px] text-orange-500">RM 12.00</p></div>
+                    <button onclick="addToCart('Tomyam Udang', 15.00)" class="w-8 h-8 bg-white text-black rounded-full font-bold hover:bg-orange-500 hover:text-white transition-colors">+</button>
+                </div>
+                <div class="card-dark p-6 rounded-2xl flex justify-between items-center">
+                    <div><h3 class="font-bold text-sm">Tomyam Sotong</h3><p class="text-[10px] text-orange-500">RM 12.00</p></div>
+                    <button onclick="addToCart('Tomyam Sotong', 12.00)" class="w-8 h-8 bg-white text-black rounded-full font-bold hover:bg-orange-500 hover:text-white transition-colors">+</button>
+                </div>
+                <div class="card-dark p-6 rounded-2xl flex justify-between items-center">
+                    <div><h3 class="font-bold text-sm">Tomyam Campur</h3><p class="text-[10px] text-orange-500">RM 15.00</p></div>
+                    <button onclick="addToCart('Tomyam Campur', 15.00)" class="w-8 h-8 bg-white text-black rounded-full font-bold hover:bg-orange-500 hover:text-white transition-colors">+</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEKSYEN BUTTER SERIES -->
+        <section class="mb-24 max-w-7xl mx-auto">
+            <h2 class="menu-category-title text-3xl font-serif italic text-white">Butter <span class="accent-orange not-italic">Series</span></h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                <div class="card-dark p-8 rounded-3xl flex justify-between items-center">
+                    <div><h3 class="font-bold">Nasi Ayam Butter Basah</h3><p class="text-orange-500 font-serif">RM 10.00</p></div>
+                    <button onclick="addToCart('Ayam Butter Basah', 10.00)" class="bg-white text-black w-10 h-10 rounded-full font-bold hover:bg-orange-500 hover:text-white transition-colors">+</button>
+                </div>
+                 <div class="card-dark p-8 rounded-3xl flex justify-between items-center">
+                    <div><h3 class="font-bold">Nasi Ayam Butter Kering</h3><p class="text-orange-500 font-serif">RM 11.00</p></div>
+                    <button onclick="addToCart('Nasi Ayam Butter Kering', 11.00)" class="bg-white text-black w-10 h-10 rounded-full font-bold hover:bg-orange-500 hover:text-white transition-colors">+</button>
+                </div>
+                <div class="card-dark p-8 rounded-3xl flex justify-between items-center">
+                    <div><h3 class="font-bold">Nasi Udang Butter Basah</h3><p class="text-orange-500 font-serif">RM 12.00</p></div>
+                    <button onclick="addToCart('Udang Butter Basah', 12.00)" class="bg-white text-black w-10 h-10 rounded-full font-bold hover:bg-orange-500 hover:text-white transition-colors">+</button>
+                </div>
+                <div class="card-dark p-8 rounded-3xl flex justify-between items-center">
+                    <div><h3 class="font-bold">Nasi Udang Butter Kering</h3><p class="text-orange-500 font-serif">RM 13.00</p></div>
+                    <button onclick="addToCart('Udang Butter Kering', 13.00)" class="bg-white text-black w-10 h-10 rounded-full font-bold hover:bg-orange-500 hover:text-white transition-colors">+</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEKSYEN ADD ON -->
+        <section class="mb-24 max-w-7xl mx-auto">
+            <h2 class="menu-category-title text-3xl font-serif italic text-white">Add <span class="accent-orange not-italic">On</span></h2>
+            <div class="grid grid-cols-2 gap-4 max-w-md">
+                <button onclick="addToCart('Telur Mata', 1.50)" class="p-4 bg-white/5 rounded-xl flex justify-between items-center hover:border hover:border-orange-500/30 transition-all">
+                    <span>Telur Mata</span><span class="font-bold">RM 1.50</span>
+                </button>
+                <button onclick="addToCart('Telur Dadar', 2.00)" class="p-4 bg-white/5 rounded-xl flex justify-between items-center hover:border hover:border-orange-500/30 transition-all">
+                    <span>Telur Dadar</span><span class="font-bold">RM 2.00</span>
+                </button>
+            </div>
+        </section>
+
+
+    <!-- HTML TEMPLATES -->
+    <!-- Template Ikan Bakar -->
+    <template id="ikan-bakar-template">
+        <div class="ikan-card card-dark p-8 rounded-3xl border border-orange-500/30 bg-[#1a1a1a] flex flex-col justify-between">
+            <div>
+                <h3 class="ikan-title text-2xl font-bold text-white mb-1"></h3>
+                <p class="ikan-pax text-orange-500 text-xs font-medium mb-4 uppercase tracking-tighter"></p>
+                
+                <label class="text-[10px] text-gray-500 uppercase tracking-widest mb-3 block">Pilih Set:</label>
+                <div class="set-options flex flex-wrap gap-2 mb-4" data-selected-set="Set A" data-selected-price="45.00"></div>
+
+                <label class="text-[10px] text-gray-500 uppercase tracking-widest mb-3 block">Pilih Bumbu:</label>
+                <div class="bumbu-options flex flex-wrap gap-2 mb-8" data-selected-bumbu=""></div>
+            </div>
+            
+            <div class="flex justify-between items-center pt-6 border-t border-white/5">
+                <span class="ikan-price-display text-2xl font-bold font-serif text-white">RM 45.00</span>
+                <button class="add-to-cart-btn bg-orange-500 text-white px-6 py-2 rounded-full text-[10px] font-bold hover:scale-105 transition-transform">
+                    ADD TO CART
+                </button>
+            </div>
+        </div>
+    </template>
+
+    <!-- Template Mee Item -->
+    <template id="mee-item-template">
+        <div class="flex justify-between items-center border-b border-white/5 pb-3 hover:border-orange-500/30 transition-colors group">
+            <span class="mee-name text-sm text-gray-200 tracking-wide"></span>
+            <div class="flex items-center space-x-4">
+                <span class="mee-price text-sm font-semibold text-orange-500 tracking-wide"></span>
+                <button class="mee-btn w-7 h-7 flex items-center justify-center bg-white text-black rounded-full text-xs font-bold transition-all duration-300 group-hover:bg-orange-500 group-hover:text-white hover:scale-110 active:scale-95">+</button>
+            </div>
+        </div>
+    </template>
+
+   
+<div class="max-w-7xl mx-auto px-4 mb-24">
+    
+    <!-- HEADING UTAMA -->
+    <h2 class="text-4xl md:text-5xl font-serif italic text-white mb-12 tracking-wide border-b border-white/5 pb-6">
+        Minuman <span class="text-orange-500 not-italic text-sm uppercase tracking-widest block md:inline md:ml-4 font-sans font-bold">Beverages</span>
+    </h2>
+
+    <!-- SECTION BARU: TRADITIONAL & BREWED (CENDOL DI SINI) -->
+    <div class="mb-12">
+        <h3 class="text-xs font-bold uppercase tracking-widest text-orange-500 mb-6 flex items-center gap-2">
+            <span class="w-1.5 h-1.5 bg-orange-500 rounded-full"></span>
+            Traditional & Brewed
+        </h3>
+        <!-- ID kontainer baru untuk bahagian Cendol & Brewed -->
+        <div id="traditional-brewed-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"></div>
+    </div>
+
+    <!-- SECTION ASAL: MENU MINUMAN -->
+    <div>
+        <h3 class="text-xs font-bold uppercase tracking-widest text-orange-500 mb-6 flex items-center gap-2">
+            <span class="w-1.5 h-1.5 bg-orange-500 rounded-full"></span>
+            Menu Minuman
+        </h3>
+        <div id="all-drinks-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"></div>
+    </div>
+
+</div>
+
+<!-- TEMPLATE SEDIA ADA (TIDAK BERUBAH) -->
+<template id="drink-double-template">
+    <div class="card-dark p-5 rounded-xl border border-white/5 flex flex-col justify-between space-y-4 bg-[#1a1a1a]">
+        <p class="drink-name text-sm font-medium text-gray-200 tracking-wide"></p>
+        <div class="space-y-2">
+            <div class="flex justify-between items-center group">
+                <span class="text-xs text-gray-400">Panas</span>
+                <div class="flex items-center space-x-3">
+                    <span class="hot-price text-xs font-semibold text-orange-500"></span>
+                    <button class="hot-btn w-6 h-6 flex items-center justify-center bg-white text-black rounded-full text-[10px] font-bold transition-all duration-300 group-hover:bg-orange-500 group-hover:text-white hover:scale-110 active:scale-95">+</button>
+                </div>
+            </div>
+            <div class="flex justify-between items-center group">
+                <span class="text-xs text-gray-400">Sejuk</span>
+                <div class="flex items-center space-x-3">
+                    <span class="ice-price text-xs font-semibold text-orange-500"></span>
+                    <button class="ice-btn w-6 h-6 flex items-center justify-center bg-white text-black rounded-full text-[10px] font-bold transition-all duration-300 group-hover:bg-orange-500 group-hover:text-white hover:scale-110 active:scale-95">+</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</template>
+
+<template id="drink-single-template">
+    <div class="card-dark p-5 rounded-xl border border-white/5 flex flex-col justify-between space-y-4 bg-[#1a1a1a]">
+        <p class="drink-name text-sm font-medium text-gray-200 tracking-wide"></p>
+        <div class="flex justify-between items-center group pt-2">
+            <span class="text-xs text-gray-400">Sejuk</span>
+            <div class="flex items-center space-x-3">
+                <span class="drink-price text-xs font-semibold text-orange-500"></span>
+                <button class="drink-btn w-6 h-6 flex items-center justify-center bg-white text-black rounded-full text-[10px] font-bold transition-all duration-300 group-hover:bg-orange-500 group-hover:text-white hover:scale-110 active:scale-95">+</button>
+            </div>
+        </div>
+    </div>
+</template>
+
+    <!-- JAVASCRIPT INJECTION LOOPS -->
+    <script>
+    let cart = [];
+
+    function selectSet(buttonElement, setName, paxInfo, price) {
+        const parentDiv = buttonElement.parentElement;
+        const card = parentDiv.closest('.card-dark'); 
+        
+        parentDiv.querySelectorAll('button').forEach(btn => {
+            btn.classList.remove('bg-orange-500', 'text-white', 'border-orange-500');
+            btn.classList.add('text-gray-400', 'border-white/10');
+        });
+        buttonElement.classList.remove('text-gray-400', 'border-white/10');
+        buttonElement.classList.add('bg-orange-500', 'text-white', 'border-orange-500');
+        
+        parentDiv.dataset.selectedSet = setName;
+        parentDiv.dataset.selectedPrice = price.toFixed(2);
+        
+        card.querySelector('.ikan-pax').innerText = paxInfo;
+        card.querySelector('.ikan-price-display').innerText = `RM ${price.toFixed(2)}`;
+    }
+
+    function selectBumbu(buttonElement, bumbuName) {
+        const parentDiv = buttonElement.parentElement;
+        
+        parentDiv.querySelectorAll('button').forEach(btn => {
+            btn.classList.remove('bg-orange-500', 'text-white');
+            btn.classList.add('text-gray-400');
+        });
+        
+        buttonElement.classList.remove('text-gray-400');
+        buttonElement.classList.add('bg-orange-500', 'text-white');
+        
+        parentDiv.dataset.selectedBumbu = bumbuName;
+    }
+
+    function handleDynamicAddToCart(cardId, baseMenuName) {
+        const card = document.getElementById(cardId);
+        const setContainer = card.querySelector('.set-options');
+        const selectedSet = setContainer.dataset.selectedSet;
+        const currentPrice = parseFloat(setContainer.dataset.selectedPrice);
+        const selectedBumbu = card.querySelector('.bumbu-options').dataset.selectedBumbu;
+        
+        if (!selectedBumbu) {
+            alert(`Sila pilih bumbu untuk ${baseMenuName} (${selectedSet}) terlebih dahulu.`);
+            return;
+        }
+        
+        const fullItemName = `${baseMenuName} (${selectedSet} - ${selectedBumbu})`;
+        addToCart(fullItemName, currentPrice);
+    }
+
+    function toggleCart() {
+        document.getElementById('cart-panel').classList.toggle('translate-x-full');
+        document.getElementById('cart-overlay').classList.toggle('hidden');
+    }
+
+    function toggleMenu() {
+        document.getElementById('mobile-menu').classList.toggle('active');
+        document.getElementById('menu-overlay').classList.toggle('hidden');
+    }
+
+    function addToCart(name, price) {
+        const item = cart.find(i => i.name === name);
+        if (item) item.quantity++;
+        else cart.push({ name, price, quantity: 1 });
+        updateUI();
+    }
+
+    function removeFromCart(name) {
+        cart = cart.filter(i => i.name !== name);
+        updateUI();
+    }
+
+    // HIGH PERFORMANCE DOM MANIPULATION (Fix Isu Render-Blocking & Memory Leak)
+    function updateUI() {
+        const container = document.getElementById('cart-items');
+        const count = document.getElementById('cart-count');
+        const total = document.getElementById('cart-total');
+        
+        const totalQuantity = cart.reduce((s, i) => s + i.quantity, 0);
+        count.innerText = totalQuantity;
+        
+        container.innerHTML = '';
+        
+        if (cart.length === 0) {
+            container.innerHTML = '<p class="text-center py-20 text-gray-600 italic">Bakul kosong...</p>';
+            total.innerText = "RM 0.00";
+            return;
+        }
+        
+        const fragment = document.createDocumentFragment();
+        let sum = 0;
+        
+        cart.forEach(i => {
+            sum += i.price * i.quantity;
+            
+            const itemDiv = document.createElement('div');
+            itemDiv.className = "flex justify-between items-center bg-white/5 p-4 rounded-xl";
+            itemDiv.innerHTML = `
+                <div>
+                    <h4 class="text-sm font-bold">${i.name}</h4>
+                    <p class="text-[10px] text-orange-500">RM ${i.price.toFixed(2)} x ${i.quantity}</p>
+                </div>
+                <button class="text-red-500 text-xl font-bold hover:text-red-400 transition-colors">&times;</button>
+            `;
+            
+            itemDiv.querySelector('button').addEventListener('click', () => removeFromCart(i.name));
+            fragment.appendChild(itemDiv);
+        });
+        
+        container.appendChild(fragment);
+        total.innerText = `RM ${sum.toFixed(2)}`;
+    }
+
+    function checkout() {
+    if (!cart.length) return alert("Bakul kosong!");
+    
+    const totalAmount = document.getElementById('cart-total').innerText;
+
+    const orderData = {
+        items: cart,        
+        total: totalAmount  
+    };
+    
+    localStorage.setItem('customerOrder', JSON.stringify(orderData));
+    
+    window.location.href = 'contact.html'; 
+}
+
+    </script>
+
+    <!-- FAIL SCRIPTS DEFERRED (Memastikan Halaman Selesai Render Sebelum Load Fail Luar) -->
+    <script src="menuutama.js" defer></script>
+    <script src="ikanbakarfamily.js" defer></script>
+    <script src="mee.js" defer></script>
+    <script src="drink.js" defer></script>
+</body>
+</html>

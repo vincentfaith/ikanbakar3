@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Finalize Order & Booking | Ikan Bakar Kunak</title>
+    <!-- SEO & Branding -->
+    <meta name="description" content="Selesaikan tempahan meja dan hidangan Ikan Bakar Kunak anda secara atas talian.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600&family=Playfair+Display:ital,wght@1,700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #0c0c0c; color: #ffffff; overflow-x: hidden; }
+        .font-serif { font-family: 'Playfair Display', serif; }
+        .accent-orange { color: #d35400; }
+        .bg-accent { background-color: #d35400; }
+
+        /* Premium Form Fields */
+        .input-field { 
+            background: rgba(255, 255, 255, 0.03); 
+            border: 1px solid rgba(255, 255, 255, 0.1); 
+            padding: 1.25rem; 
+            border-radius: 1rem; 
+            width: 100%; 
+            outline: none; 
+            color: white; 
+            transition: all 0.3s ease;
+            font-size: 14px;
+        }
+        .input-field:focus { 
+            border-color: #d35400; 
+            background: rgba(211, 84, 0, 0.05);
+            box-shadow: 0 0 20px rgba(211, 84, 0, 0.1);
+        }
+
+        select.input-field option {
+            background-color: #0c0c0c;
+            color: white;
+        }
+
+        /* Summary Box Luxury Look */
+        .order-summary-box { 
+            background: linear-gradient(145deg, rgba(20, 20, 20, 1), rgba(30, 30, 30, 1));
+            border: 1px solid rgba(211, 84, 0, 0.3); 
+            padding: 2.5rem; 
+            border-radius: 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .line-divider { height: 1px; background: linear-gradient(90deg, transparent, rgba(211, 84, 0, 0.5), transparent); margin: 3rem 0; }
+
+        /* Mobile Menu Animation */
+        #mobile-menu {
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            opacity: 0;
+            pointer-events: none;
+            transform: translateY(-20px);
+        }
+        #mobile-menu.active {
+            opacity: 1;
+            pointer-events: auto;
+            transform: translateY(0);
+        }
+        
+        ::-webkit-scrollbar { width: 5px; }
+        ::-webkit-scrollbar-track { background: #0c0c0c; }
+        ::-webkit-scrollbar-thumb { background: #d35400; border-radius: 10px; }
+
+        /* Tab Switcher Style */
+        .tab-btn {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .tab-btn.active {
+            background-color: #d35400;
+            color: white;
+            border-color: #d35400;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Overlay Background -->
+    <div id="menu-overlay" onclick="toggleMenu()" class="fixed inset-0 bg-black/60 z-[45] hidden backdrop-blur-sm"></div>
+
+    <!-- NAVBAR -->
+    <nav class="fixed w-full z-[50] bg-transparent backdrop-blur-md border-b border-white/10 px-6 md:px-12 py-5 flex justify-between items-center">
+        <div class="flex items-center gap-2">
+            <a href="index.html" class="flex items-center group">
+                        <img src="logoiknbakar.PNG" alt="Logo" class="h-24 md:h-32 w-auto object-contain transition-transform duration-300 group-hover:scale-105">
+            </a>        
+        </div>
+        
+        <div class="hidden md:flex gap-10 text-[11px] font-bold uppercase tracking-[0.2em]">
+            <a href="index.html" class="hover:text-orange-500 transition-colors">Home</a>
+            <a href="menu.html" class="hover:text-orange-500 transition-colors">Menu</a>
+            <a href="about.html" class="hover:text-orange-500 transition-colors">Experience</a>
+            <a href="contact.html" class="text-orange-500">Contact</a>
+        </div>
+
+        <div class="flex items-center gap-4">
+            <button onclick="toggleMenu()" class="md:hidden p-2 bg-transparent text-white" aria-label="Buka Menu Navigasi">
+                <svg id="menu-icon" xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                </svg>
+            </button>
+            <!-- Diubah untuk skrol terus ke bahagian Summary Box tanpa muat semula halaman -->
+            <button onclick="scrollToSummary()" id="nav-edit-btn" class="hidden sm:block border border-orange-600 text-white px-7 py-2.5 rounded-full text-[10px] font-bold uppercase tracking-widest hover:bg-orange-600 transition-all duration-300">Edit Order</button>
+        </div>
+
+        <div id="mobile-menu" class="absolute top-full left-0 w-full bg-black/50 backdrop-blur-md border-b border-white/10 p-8 flex flex-col gap-6 text-center md:hidden z-[-1]">
+            <a href="index.html" class="text-sm uppercase tracking-widest font-bold hover:text-orange-500 transition-colors">Home</a>
+            <a href="menu.html" class="text-sm uppercase tracking-widest font-bold hover:text-orange-500 transition-colors">Menu</a>
+            <a href="about.html" class="text-sm uppercase tracking-widest font-bold hover:text-orange-500 transition-colors">Experience</a>
+            <a href="contact.html" class="text-sm uppercase tracking-widest font-bold text-orange-500">Contact</a>
+            <hr class="border-white/5">
+            <button onclick="scrollToSummary(); toggleMenu();" class="bg-accent text-white py-4 rounded-xl font-bold uppercase text-xs tracking-widest hover:bg-orange-600 transition-colors">Edit Order</button>
+        </div>
+    </nav>
+
+    <section class="pt-40 pb-20 px-6 md:px-20 max-w-4xl mx-auto">
+        <div class="text-center mb-12">
+            <span class="text-orange-500 font-bold uppercase tracking-[0.4em] text-[10px] mb-4 block">Reservation & Checkout</span>
+            <h1 class="text-5xl md:text-7xl font-serif italic mb-6">Finalize <span class="accent-orange not-italic">Order</span></h1>
+            <p class="text-gray-500 font-light max-w-lg mx-auto text-sm leading-relaxed">Pilih jenis tempahan dan sahkan butiran anda untuk pengalaman kulinari premium di Kunak, Sabah.</p>
+        </div>
+
+        <!-- SELECTION TABS -->
+        <div class="flex justify-center p-1.5 bg-white/5 border border-white/10 rounded-2xl max-w-md mx-auto mb-12">
+            <button id="tab-order" onclick="switchSection('order')" class="tab-btn active flex-1 py-3 text-xs uppercase tracking-widest font-bold rounded-xl border border-transparent">
+                Total Order & Book
+            </button>
+            <button id="tab-booking" onclick="switchSection('booking')" class="tab-btn flex-1 py-3 text-xs uppercase tracking-widest font-bold rounded-xl text-gray-400 border border-transparent hover:text-white">
+                Booking Slot Only
+            </button>
+        </div>
+
+        <!-- SECTION 1: ORDER SUMMARY (Boleh di-edit secara Live) -->
+        <div id="summary-container" class="mb-12 hidden scroll-mt-32">
+            <div class="order-summary-box">
+                <div class="flex justify-between items-center mb-8">
+                    <div class="flex items-center gap-3">
+                        <div class="w-2 h-2 rounded-full bg-orange-600 animate-pulse"></div>
+                        <h3 class="font-bold uppercase text-[10px] tracking-[0.3em] text-gray-400">Ubah Suai & Ringkasan Pesanan</h3>
+                    </div>
+                    <a href="menu.html" class="text-[10px] text-orange-400 underline uppercase tracking-wider hover:text-orange-300">Tambah Menu Lain +</a>
+                </div>
+                
+                <!-- Bekas item menu dinamik -->
+                <div id="order-list" class="space-y-5 text-sm text-gray-200">
+                    <!-- Items akan dimasukkan di sini oleh JS bersama butang tambah/kurang -->
+                </div>
+                
+                <div class="mt-10 pt-8 border-t border-white/5 flex justify-between items-end">
+                    <div>
+                        <p class="text-[10px] uppercase tracking-widest text-gray-500">Jumlah Bayaran Semasa</p>
+                        <p id="order-total" class="text-4xl font-serif accent-orange mt-1">RM 0.00</p>
+                    </div>
+                    <span class="text-[10px] text-gray-600 italic tracking-widest">*Bayaran dilakukan di kaunter</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="line-divider"></div>
+        
+        <!-- MAIN FORM -->
+        <form id="orderForm" class="space-y-8">
+            <!-- MAKLUMAT PERIBADI -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="space-y-2">
+                    <label class="text-[10px] uppercase tracking-[0.2em] text-gray-500 ml-2 font-bold">Nama Penuh</label>
+                    <input type="text" id="name" placeholder="cth: Vincent Ramos" class="input-field" required>
+                </div>
+                <div class="space-y-2">
+                    <label class="text-[10px] uppercase tracking-[0.2em] text-gray-500 ml-2 font-bold">No. Telefon</label>
+                    <input type="tel" id="phone" placeholder="cth: 019888XXXX" class="input-field" required>
+                </div>
+            </div>
+
+            <!-- JENIS PESANAN & MASA -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="space-y-2">
+                    <label class="text-[10px] uppercase tracking-[0.2em] text-gray-500 ml-2 font-bold">Jenis Pesanan</label>
+                    <select id="order-type" class="input-field" onchange="handleOrderTypeChange()" required>
+                        <option value="" disabled selected>Pilih jenis pesanan</option>
+                        <option value="Dine-In">Dine-In (Makan di Kedai)</option>
+                        <option value="Take Away" id="opt-takeaway">Take Away (Bungkus)</option>
+                        <option value="Delivery" id="opt-delivery">Delivery (Penghantaran)</option>
+                    </select>
+                </div>
+                <div class="space-y-2">
+                    <label class="text-[10px] uppercase tracking-[0.2em] text-gray-500 ml-2 font-bold">Tarikh Tempahan</label>
+                    <input type="date" id="order-date" class="input-field" required>
+                </div>
+                <div class="space-y-2">
+                    <label class="text-[10px] uppercase tracking-[0.2em] text-gray-500 ml-2 font-bold">Masa (Makan/Ambil)</label>
+                    <input type="time" id="order-time" class="input-field" required>
+                </div>
+            </div>
+
+            <!-- INPUT DINAMIK -->
+            <div id="dynamic-fields" class="space-y-6"></div>
+
+            <!-- PERMINTAAN KHAS -->
+            <div class="space-y-2">
+                <label class="text-[10px] uppercase tracking-[0.2em] text-gray-500 ml-2 font-bold">Permintaan Khas (Opsional)</label>
+                <textarea id="requests" placeholder="cth: Meja berdekatan kipas, kurang pedas, sambutan hari lahir, dsb." rows="4" class="input-field"></textarea>
+            </div>
+            
+            <button type="submit" class="w-full bg-accent py-6 rounded-2xl font-bold uppercase tracking-[0.3em] text-xs hover:bg-orange-600 transition-all duration-500 shadow-2xl shadow-orange-900/30 flex justify-center items-center gap-4 group">
+                <span id="submit-text">Confirm Order via WhatsApp</span>
+                <svg xmlns="http://www.w3.org/2000/xl" class="h-4 w-4 group-hover:translate-x-2 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                </svg>
+            </button>
+        </form>
+    </section>
+
+    <footer class="py-20 text-center border-t border-white/5 opacity-30 text-[9px] tracking-[0.4em] uppercase">
+        DESIGNED BY CODEXVIII &copy; 2026
+    </footer>
+
+    <script>
+        let currentMode = 'order'; 
+        let savedData = JSON.parse(localStorage.getItem('customerOrder')) || { items: [], total: "RM 0.00" };
+
+        function toggleMenu() {
+            const menu = document.getElementById('mobile-menu');
+            const overlay = document.getElementById('menu-overlay');
+            menu.classList.toggle('active');
+            overlay.classList.toggle('hidden');
+        }
+
+        // Skrol lancar ke kotak ringkasan pesanan
+        function scrollToSummary() {
+            const summaryBox = document.getElementById('summary-container');
+            if (summaryBox && !summaryBox.classList.contains('hidden')) {
+                summaryBox.scrollIntoView({ behavior: 'smooth' });
+            } else {
+                alert("Tiada hidangan yang dipilih untuk diedit. Sila pilih tab 'Total Order & Book'.");
+            }
+        }
+
+        // Fungsi utama untuk render senarai hidangan yang boleh di-edit secara LIVE
+        function renderOrderSummary() {
+            const listContainer = document.getElementById('order-list');
+            listContainer.innerHTML = ''; 
+
+            if (savedData && savedData.items.length > 0) {
+                let calculatedTotal = 0;
+
+                savedData.items.forEach((item, index) => {
+                    const itemTotal = item.price * item.quantity;
+                    calculatedTotal += itemTotal;
+
+                    const div = document.createElement('div');
+                    div.className = 'flex justify-between items-center border-b border-white/5 pb-4';
+                    div.innerHTML = `
+                        <div class="flex flex-col">
+                            <span class="font-bold text-white text-base tracking-tight">${item.name}</span>
+                            <div class="flex items-center gap-3 mt-2">
+                                <button type="button" onclick="updateQuantity(${index}, -1)" class="w-7 h-7 flex items-center justify-center bg-white/5 hover:bg-orange-600/30 text-white rounded-lg border border-white/10 transition-colors text-sm font-bold">-</button>
+                                <span class="text-xs text-orange-500 font-bold uppercase tracking-widest">${item.quantity}</span>
+                                <button type="button" onclick="updateQuantity(${index}, 1)" class="w-7 h-7 flex items-center justify-center bg-white/5 hover:bg-orange-600/30 text-white rounded-lg border border-white/10 transition-colors text-sm font-bold">+</button>
+                            </div>
+                        </div>
+                        <div class="text-right">
+                            <span class="font-serif text-xl italic text-gray-300 block">RM ${itemTotal.toFixed(2)}</span>
+                            <button type="button" onclick="removeItem(${index})" class="text-[10px] text-red-400 uppercase tracking-widest mt-1 hover:underline">Buang</button>
+                        </div>
+                    `;
+                    listContainer.appendChild(div);
+                });
+
+                savedData.total = `RM ${calculatedTotal.toFixed(2)}`;
+                document.getElementById('order-total').innerText = savedData.total;
+                localStorage.setItem('customerOrder', JSON.stringify(savedData));
+                
+                if (currentMode === 'order') {
+                    document.getElementById('summary-container').classList.remove('hidden');
+                    document.getElementById('nav-edit-btn').style.display = 'block';
+                }
+            } else {
+                // Jika semua hidangan telah dibuang, automatik tukar ke mod booking sahaja
+                document.getElementById('summary-container').classList.add('hidden');
+                document.getElementById('nav-edit-btn').style.display = 'none';
+                switchSection('booking');
+                document.getElementById('tab-order').style.display = 'none'; 
+            }
+        }
+
+        // Fungsi Tambah/Kurang Kuantiti
+        function updateQuantity(index, change) {
+            savedData.items[index].quantity += change;
+            if (savedData.items[index].quantity <= 0) {
+                removeItem(index);
+            } else {
+                renderOrderSummary();
+            }
+        }
+
+        // Fungsi Buang Item Menu
+        function removeItem(index) {
+            savedData.items.splice(index, 1);
+            renderOrderSummary();
+        }
+
+        function handleOrderTypeChange() {
+            const type = document.getElementById('order-type').value;
+            const dynamicFields = document.getElementById('dynamic-fields');
+            
+            if (type === 'Dine-In') {
+                dynamicFields.innerHTML = `
+                    <div class="space-y-2 animate-fade-in">
+                        <label class="text-[10px] uppercase tracking-[0.2em] text-gray-500 ml-2 font-bold">Bilangan Pax (Orang)</label>
+                        <input type="number" id="pax" placeholder="cth: 4" min="1" class="input-field" required>
+                    </div>
+                `;
+            } else if (type === 'Delivery') {
+                dynamicFields.innerHTML = `
+                    <div class="space-y-2 animate-fade-in">
+                        <label class="text-[10px] uppercase tracking-[0.2em] text-gray-500 ml-2 font-bold">Alamat Lengkap Penghantaran</label>
+                        <textarea id="address" placeholder="Masukkan alamat lengkap anda di Kunak..." rows="3" class="input-field" required></textarea>
+                    </div>
+                `;
+            } else {
+                dynamicFields.innerHTML = ''; 
+            }
+        }
+
+        function switchSection(mode) {
+            currentMode = mode;
+            const tabOrder = document.getElementById('tab-order');
+            const tabBooking = document.getElementById('tab-booking');
+            const summaryContainer = document.getElementById('summary-container');
+            const selectOrderType = document.getElementById('order-type');
+            const submitText = document.getElementById('submit-text');
+
+            if (mode === 'order') {
+                tabOrder.classList.add('active');
+                tabOrder.classList.remove('text-gray-400');
+                tabBooking.classList.remove('active');
+                tabBooking.classList.add('text-gray-400');
+                
+                if (savedData && savedData.items.length > 0) {
+                    summaryContainer.classList.remove('hidden');
+                }
+                
+                document.getElementById('opt-takeaway').disabled = false;
+                document.getElementById('opt-delivery').disabled = false;
+                selectOrderType.value = "";
+                submitText.innerText = "Confirm Order via WhatsApp";
+                handleOrderTypeChange();
+            } else {
+                tabBooking.classList.add('active');
+                tabBooking.classList.remove('text-gray-400');
+                tabOrder.classList.remove('active');
+                tabOrder.classList.add('text-gray-400');
+                
+                summaryContainer.classList.add('hidden');
+                
+                selectOrderType.value = "Dine-In";
+                document.getElementById('opt-takeaway').disabled = true;
+                document.getElementById('opt-delivery').disabled = true;
+                submitText.innerText = "Confirm Slot Booking via WhatsApp";
+                handleOrderTypeChange(); 
+            }
+        }
+
+        // Form Submit Handler ke WhatsApp
+        document.getElementById('orderForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const name = document.getElementById('name').value;
+            const phone = document.getElementById('phone').value;
+            const date = document.getElementById('order-date').value;
+            const time = document.getElementById('order-time').value;
+            const type = document.getElementById('order-type').value;
+            const requests = document.getElementById('requests').value || "Tiada";
+            
+            const paxInput = document.getElementById('pax');
+            const addressInput = document.getElementById('address');
+            
+            const pax = paxInput ? paxInput.value : '';
+            const address = addressInput ? addressInput.value : '';
+
+            let message = ``;
+            
+            if (currentMode === 'order') {
+                message += `*TEMPAHAN HIDANGAN & MEJA - IKAN BAKAR KUNAK*\n`;
+                message += `=======================================\n\n`;
+                message += `👤 *Nama Pelanggan:* ${name}\n`;
+                message += `📞 *No. Telefon:* ${phone}\n`;
+                message += `📅 *Tarikh:* ${date}\n`;
+                message += `⏰ *Masa:* ${time}\n`;
+                message += `📍 *Jenis Pesanan:* ${type}\n`;
+                
+                if (type === 'Dine-In') message += `👥 *Bilangan Pax:* ${pax} Orang\n`;
+                if (type === 'Delivery') message += `🏠 *Alamat Hantar:* ${address}\n`;
+                
+                message += `\n`;
+
+                if (savedData && savedData.items.length > 0) {
+                    message += `🍴 *SENARAI PESANAN MENU:*\n`;
+                    savedData.items.forEach((item, index) => {
+                        message += `   ${index + 1}. ${item.name} (x${item.quantity}) - RM ${(item.price * item.quantity).toFixed(2)}\n`;
+                    });
+                    message += `\n💰 *ESTIMASI TOTAL: ${savedData.total}*\n`;
+                }
+            } else {
+                message += `*TEMPAHAN SLOT MEJA SAHAJA - IKAN BAKAR KUNAK*\n`;
+                message += `=======================================\n\n`;
+                message += `👤 *Nama Pelanggan:* ${name}\n`;
+                message += `📞 *No. Telefon:* ${phone}\n`;
+                message += `📅 *Tarikh Tempahan:* ${date}\n`;
+                message += `⏰ *Masa Tempahan:* ${time}\n`;
+                message += `👥 *Bilangan Pax:* ${pax} Orang\n`;
+                message += `📍 *Tujuan:* Tempah Meja Makan Di Kedai (Dine-In)\n`;
+            }
+
+            message += `\n📝 *Nota Khas / Permintaan:* ${requests}\n\n`;
+            message += `---------------------------------------\n`;
+            message += `Sila sahkan ketersediaan slot/pesanan ini. Terima kasih!`;
+
+            const encodedMessage = encodeURIComponent(message);
+            const whatsappNumber = "60128005278"; 
+            
+            window.location.href = `https://wa.me/${whatsappNumber}?text=${encodedMessage}`;
+        });
+
+        // Janji Temu Mula: Papar data semasa masuk ke dalam sistem
+        renderOrderSummary();
+    </script>
+</body>
+</html>

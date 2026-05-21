@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Experience | Ikan Bakar Kunak Asli Sabah</title>
+    <meta name="description" content="Selami tradisi panggangan arang Mangium sejak 1984. Ikan Bakar Kunak menawarkan simfoni rasa asap asli dan suasana tepi laut yang mewah.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,700&family=Plus+Jakarta+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #0c0c0c; color: #ffffff; scroll-behavior: smooth; overflow-x: hidden; }
+        .font-serif { font-family: 'Playfair Display', serif; }
+        .accent-orange { color: #d35400; }
+        .bg-accent { background-color: #d35400; }
+        
+        /* Editorial Animation */
+        .reveal { opacity: 0; transform: translateY(30px); transition: all 1s ease-out; }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+        
+        /* Gallery Image Effects */
+        .atmosphere-card { position: relative; overflow: hidden; border-radius: 24px; aspect-ratio: 4/5; border: 1px solid rgba(255,255,255,0.05); }
+        .atmosphere-card img { width: 100%; height: 100%; object-fit: cover; transition: all 1.2s cubic-bezier(0.2, 1, 0.3, 1); }
+        .atmosphere-card:hover img { transform: scale(1.1); }
+        .atmosphere-overlay { position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,0.9), transparent); opacity: 0; transition: opacity 0.5s; display: flex; align-items: flex-end; padding: 2rem; }
+        .atmosphere-card:hover .atmosphere-overlay { opacity: 1; }
+
+        /* Video Styling */
+        .video-container { position: relative; width: 100%; border-radius: 32px; overflow: hidden; box-shadow: 0 25px 50px -12px rgba(211, 84, 0, 0.2); }
+        .video-overlay { position: absolute; inset: 0; background: rgba(0,0,0,0.3); pointer-events: none; }
+
+        .line-glow { height: 1px; background: linear-gradient(90deg, transparent, #d35400, transparent); width: 100%; margin: 4rem 0; }
+
+        /* Mobile Menu Animation */
+        #mobile-menu {
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            opacity: 0;
+            pointer-events: none;
+            transform: translateY(-20px);
+        }
+        #mobile-menu.active {
+            opacity: 1;
+            pointer-events: auto;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+
+    <div id="menu-overlay" onclick="toggleMenu()" class="fixed inset-0 bg-black/60 z-[45] hidden backdrop-blur-sm"></div>
+
+   
+<nav class="fixed w-full z-[50] bg-transparent backdrop-blur-md border-b border-white/10 px-6 md:px-12 py-5 flex justify-between items-center">
+   
+    <div class="flex items-center gap-2">
+        <a href="index.html" class="flex items-center group">
+            <img src="logoiknbakar.PNG" alt="Logo" class="h-24 md:h-32 w-auto object-contain transition-transform duration-300 group-hover:scale-105">
+        </a>
+    </div>
+    
+    <div class="hidden md:flex gap-10 text-[11px] font-bold uppercase tracking-[0.2em]">
+        <a href="index.html" class="hover:text-orange-500 transition-colors">Home</a>
+        <a href="menu.html" class="hover:text-orange-500 transition-colors">Menu</a>
+        <a href="about.html" class="text-orange-500">Experience</a>
+        <a href="contact.html" class="hover:text-orange-500 transition-colors">Contact</a>
+    </div>
+
+    <div class="flex items-center gap-4">
+        <button onclick="toggleMenu()" class="md:hidden p-2 bg-transparent text-white" aria-label="Buka Menu Navigasi">
+            <svg id="menu-icon" xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+        </button>
+
+        <a href="contact.html" class="hidden sm:block border border-orange-600 text-white px-7 py-2.5 rounded-full text-[10px] font-bold uppercase tracking-widest hover:bg-orange-600 transition-all duration-300">Reserve Now</a>
+    </div>
+
+    <div id="mobile-menu" class="absolute top-full left-0 w-full bg-black/50 backdrop-blur-md border-b border-white/10 p-8 flex flex-col gap-6 text-center md:hidden z-[-1]">
+        <a href="index.html" class="text-sm uppercase tracking-widest font-bold hover:text-orange-500 transition-colors">Home</a>
+        <a href="menu.html" class="text-sm uppercase tracking-widest font-bold hover:text-orange-500 transition-colors">Menu</a>
+        <a href="about.html" class="text-sm uppercase tracking-widest font-bold text-orange-500">Experience</a>
+        <a href="contact.html" class="text-sm uppercase tracking-widest font-bold hover:text-orange-500 transition-colors">Contact</a>
+        <hr class="border-white/5">
+        <a href="contact.html" class="bg-accent text-white py-4 rounded-xl font-bold uppercase text-xs tracking-widest hover:bg-orange-600 transition-colors">Order Now</a>
+    </div>
+</nav>
+
+    <section class="pt-48 pb-20 px-6 md:px-20 max-w-7xl mx-auto">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+            <div class="reveal active">
+                <span class="text-orange-500 font-bold uppercase tracking-[0.5em] text-[10px] mb-6 block">Kisah Di Sebalik Api — Ikan Bakar Kunak</span>
+                <h1 class="text-5xl md:text-7xl font-serif mb-8 leading-tight">Warisan Bugis, <br><span class="accent-orange italic">Sentuhan Asli Sabah.</span></h1>
+                
+                <div class="space-y-6 text-gray-400 font-light leading-relaxed text-base md:text-lg">
+                    <p>
+                        Di Ikan Bakar Kunak, kami membawakan pengalaman seafood bakar yang authentic dengan citarasa asli tradisi bugis yang sukar didapati di tempat lain.
+                    </p>
+                    <p>
+                        Keisitimewaan kami terletak pada teknik pembakaran menggunakan sabut kelapa yang menghasilkan aroma smoky semula jadi, 
+                        menjadikan setiap hidangan lebih wangi, juicy dan penuh rasa tradisional.
+                    </p>
+                    <p>
+                        Kami menggunakan pilihan seafood segar serta ramuan rempah khas untuk memastikan setiap menu yang dihidangkan mengekalkan kualiti dan rasa terbaik. Dari ikan bakar,sotong,udang hingga sambal homemade - 
+                        semuanya disediakan dengan penuh perhatian untuk memberikan pengalaman makan yang memuaskan kepada setiap pelanggan.
+                    </p>
+                    <p>
+                        Diinsipirasikan daripada budaya dan warisan masakan bugis, Ikan Bakar Kunak bukan sekadar tempat makan, tetapi destinasi untuk menikmati rasa asli seafood bakar cara tradisi.
+                    </p>
+                </div>
+                
+                <div class="flex gap-10 mt-12">
+                    <div class="border-l border-orange-900 pl-6">
+                        <span class="text-3xl font-serif accent-orange">100%</span>
+                        <p class="text-[10px] uppercase tracking-widest text-gray-500 mt-2">Sabut Kelapa Asli</p>
+                    </div>
+                    <div class="border-l border-orange-900 pl-6">
+                        <span class="text-3xl font-serif accent-orange">Fresh</span>
+                        <p class="text-[10px] uppercase tracking-widest text-gray-500 mt-2">Tangkapan Harian</p>
+                    </div>
+                </div>
+            </div>
+            <div class="relative reveal active">
+                <div class="border border-white/10 p-4 rounded-[32px]">
+                    <img src="ikanbakarimej2.jpeg" class="rounded-[24px] transition duration-1000 shadow-2xl w-full object-cover" alt="Grill Master">
+                </div>
+                <div class="absolute -bottom-10 -left-10 bg-accent p-8 rounded-2xl hidden md:block">
+                    <p class="text-white text-sm font-bold tracking-wide font-serif italic">“Rasa Asli Tradisi Sabah”</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="line-glow"></div>
+
+    <section class="py-24 px-6 md:px-20 max-w-7xl mx-auto reveal tracking-wide select-none">
+    <!-- Header Section -->
+    <div class="text-center max-w-3xl mx-auto mb-24">
+        <span class="text-orange-500 font-semibold uppercase tracking-[0.4em] text-[10px] mb-4 block">
+            Eksklusiviti Kami
+        </span>
+        <h2 class="text-4xl md:text-5xl font-serif text-white font-light leading-tight">
+            Kenapa Pilih <span class="text-orange-500 italic font-normal">Ikan Bakar Kunak?</span>
+        </h2>
+    </div>
+
+    <!-- Features Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-12 gap-y-16">
+        
+        <!-- Item 01 -->
+        <div class="relative pt-8 group cursor-pointer">
+            <!-- Line border yang berubah warna bila hover -->
+            <div class="absolute top-0 left-0 w-full h-[1px] bg-white/10 group-hover:bg-orange-500 transition-colors duration-500"></div>
+            
+            <div class="flex flex-col gap-2 transition-transform duration-300 group-hover:-translate-y-1">
+                <div class="flex items-center gap-2 font-serif text-xs tracking-widest text-orange-500/60 mb-1">
+                    <span>01 /</span>
+                    <!-- Icon: Flame/Wood Smoke Minimalist -->
+                    <svg class="w-4 h-4 opacity-60 group-hover:opacity-100 transition-opacity duration-300 fill-none stroke-current stroke-[1.5]" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15.362 5.214A8.252 8.252 0 0 1 12 21 8.25 8.25 0 0 1 6.038 7.047 8.287 8.287 0 0 0 9 9.601a8.983 8.983 0 0 1 3.361-6.867 8.21 8.21 0 0 0 3 2.48Z" />
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 18a3.75 3.75 0 0 0 .495-7.467 5.99 5.99 0 0 0-1.925 3.546 5.974 5.974 0 0 1-2.133-1A3.75 3.75 0 0 0 12 18Z" />
+                    </svg>
+                </div>
+                <h3 class="text-xl font-serif text-stone-100 group-hover:text-orange-500 transition-colors duration-300">
+                    Dibakar Menggunakan Sabut Kelapa
+                </h3>
+            </div>
+        </div>
+
+        <!-- Item 02 -->
+        <div class="relative pt-8 group cursor-pointer">
+            <div class="absolute top-0 left-0 w-full h-[1px] bg-white/10 group-hover:bg-orange-500 transition-colors duration-500"></div>
+            
+            <div class="flex flex-col gap-2 transition-transform duration-300 group-hover:-translate-y-1">
+                <div class="flex items-center gap-2 font-serif text-xs tracking-widest text-orange-500/60 mb-1">
+                    <span>02 /</span>
+                    <!-- Icon: Premium Fish Outline -->
+                    <svg class="w-4 h-4 opacity-60 group-hover:opacity-100 transition-opacity duration-300 fill-none stroke-current stroke-[1.5]" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M21 12c0-2.12-1.465-3.83-3.433-4.346a7.978 7.978 0 0 0-4.632-.14c-1.396.34-2.732.997-3.921 1.916A16.034 16.034 0 0 0 5 12a16.035 16.035 0 0 0 4.014 2.57c1.189.919 2.525 1.576 3.921 1.916a7.978 7.978 0 0 0 4.632-.14C19.535 15.83 21 14.12 21 12Z" />
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M5 12 3 9.5m2 2.5L3 14.5M17 11.5a.5.5 0 1 1-1 0 .5.5 0 0 1 1 0Z" />
+                    </svg>
+                </div>
+                <h3 class="text-xl font-serif text-stone-100 group-hover:text-orange-500 transition-colors duration-300">
+                    Seafood Segar Pilihan Harian
+                </h3>
+            </div>
+        </div>
+
+        <!-- Item 03 -->
+        <div class="relative pt-8 group cursor-pointer">
+            <div class="absolute top-0 left-0 w-full h-[1px] bg-white/10 group-hover:bg-orange-500 transition-colors duration-500"></div>
+            
+            <div class="flex flex-col gap-2 transition-transform duration-300 group-hover:-translate-y-1">
+                <div class="flex items-center gap-2 font-serif text-xs tracking-widest text-orange-500/60 mb-1">
+                    <span>03 /</span>
+                    <!-- Icon: Sparkles/Authentic Heritage -->
+                    <svg class="w-4 h-4 opacity-60 group-hover:opacity-100 transition-opacity duration-300 fill-none stroke-current stroke-[1.5]" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904 9 21l-.813-5.096L3 15l5.096-.813L9 9l.813 5.187L15 15l-5.187.904ZM19.071 4.929l-.429 2.678-2.678.429 2.678.43.429 2.677.43-2.677 2.677-.43-2.677-.429-.43-2.678Z" />
+                    </svg>
+                </div>
+                <h3 class="text-xl font-serif text-stone-100 group-hover:text-orange-500 transition-colors duration-300">
+                    Resepi Authentic Tradisi Sabah
+                </h3>
+            </div>
+        </div>
+
+        <!-- Item 04 -->
+        <div class="relative pt-8 group cursor-pointer">
+            <div class="absolute top-0 left-0 w-full h-[1px] bg-white/10 group-hover:bg-orange-500 transition-colors duration-500"></div>
+            
+            <div class="flex flex-col gap-2 transition-transform duration-300 group-hover:-translate-y-1">
+                <div class="flex items-center gap-2 font-serif text-xs tracking-widest text-orange-500/60 mb-1">
+                    <span>04 /</span>
+                    <!-- Icon: Mortar/Bowl (Sambal Homemade) -->
+                    <svg class="w-4 h-4 opacity-60 group-hover:opacity-100 transition-opacity duration-300 fill-none stroke-current stroke-[1.5]" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v3m0 0a6 6 0 0 1 6 6v1a6 6 0 0 1-6 6 6 6 0 0 1-6-6v-1a6 6 0 0 1 6-6Zm0 15h.01M4 12h16" />
+                    </svg>
+                </div>
+                <h3 class="text-xl font-serif text-stone-100 group-hover:text-orange-500 transition-colors duration-300">
+                    Sambal Homemade Istimewa
+                </h3>
+            </div>
+        </div>
+
+        <!-- Item 05 -->
+        <div class="relative pt-8 group cursor-pointer">
+            <div class="absolute top-0 left-0 w-full h-[1px] bg-white/10 group-hover:bg-orange-500 transition-colors duration-500"></div>
+            
+            <div class="flex flex-col gap-2 transition-transform duration-300 group-hover:-translate-y-1">
+                <div class="flex items-center gap-2 font-serif text-xs tracking-widest text-orange-500/60 mb-1">
+                    <span>05 /</span>
+                    <!-- Icon: UserGroup/Gathering -->
+                    <svg class="w-4 h-4 opacity-60 group-hover:opacity-100 transition-opacity duration-300 fill-none stroke-current stroke-[1.5]" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M18 18.72a9.094 9.094 0 0 0 3.741-.479 3 3 0 0 0-4.682-2.72m.94 3.198.001.031c0 .225-.012.447-.037.666A11.944 11.944 0 0 1 12 21c-2.17 0-4.207-.576-5.963-1.584A6.062 6.062 0 0 1 6 18.719m12 0a5.971 5.971 0 0 0-.941-3.197m0 0A5.995 5.995 0 0 0 12 12.75a5.995 5.995 0 0 0-5.058 2.772m0 0a3 3 0 0 0-4.681 2.72 8.986 8.986 0 0 0 3.74.477m.94-3.197a5.971 5.971 0 0 0-.94 3.197M15 6.75a3 3 0 1 1-6 0 3 3 0 0 1 6 0Zm6 3a2.25 2.25 0 1 1-4.5 0 2.25 2.25 0 0 1 4.5 0Zm-13.5 0a2.25 2.25 0 1 1-4.5 0 2.25 2.25 0 0 1 4.5 0Z" />
+                    </svg>
+                </div>
+                <h3 class="text-xl font-serif text-stone-100 group-hover:text-orange-500 transition-colors duration-300">
+                    Sesuai untuk Keluarga & Gathering
+                </h3>
+            </div>
+        </div>
+
+        <!-- Item 06 -->
+        <div class="relative pt-8 group cursor-pointer">
+            <div class="absolute top-0 left-0 w-full h-[1px] bg-white/10 group-hover:bg-orange-500 transition-colors duration-500"></div>
+            
+            <div class="flex flex-col gap-2 transition-transform duration-300 group-hover:-translate-y-1">
+                <div class="flex items-center gap-2 font-serif text-xs tracking-widest text-orange-500/60 mb-1">
+                    <span>06 /</span>
+                    <!-- Icon: Value/Tag (Harga Berpatutan) -->
+                    <svg class="w-4 h-4 opacity-60 group-hover:opacity-100 transition-opacity duration-300 fill-none stroke-current stroke-[1.5]" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9.568 3H5.25A2.25 2.25 0 0 0 3 5.25v4.318c0 .597.237 1.17.659 1.591l9.581 9.581a2.25 2.25 0 0 0 3.181 0l5.188-5.188a2.25 2.25 0 0 0 0-3.181l-9.581-9.581A2.25 2.25 0 0 0 9.568 3Z" />
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 6h.008v.008H6V6Z" />
+                    </svg>
+                </div>
+                <h3 class="text-xl font-serif text-stone-100 group-hover:text-orange-500 transition-colors duration-300">
+                    Harga Berpatutan & Portion Memuaskan
+                </h3>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+
+    <section class="py-16 px-4 max-w-full mx-auto reveal">
+        <div class="text-center mb-8">
+            <h2 class="text-2xl md:text-3xl font-serif italic text-white">
+                <span class="accent-orange not-italic">Saksikan</span> Seni Panggangan Kami
+            </h2>
+        </div>
+
+        <div class="max-w-sm mx-auto px-2">
+            <div class="relative aspect-[9/16] w-full overflow-hidden rounded-xl shadow-2xl bg-black border border-white/10">
+                <video 
+                    id="kunakTikTokVideo"
+                    class="w-full h-full object-cover" 
+                    src="videoikanbakarkunak.mp4" 
+                    autoplay 
+                    loop 
+                    muted 
+                    playsinline>
+                    Pelayar web anda tidak menyokong tag video.
+                </video>
+
+                <button 
+                    id="kunakAudioBtn" 
+                    type="button"
+                    aria-label="Toggle Audio"
+                    class="absolute bottom-4 right-4 z-20 bg-black/60 text-white p-3 rounded-full hover:bg-black/80 active:scale-95 transition-all backdrop-blur-sm border border-white/20 shadow-md">
+                    <svg id="kunakAudioIcon" xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 md:h-6 md:w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18.364 18.364A9 9 0 005.636 5.636m12.728 12.728A9 9 0 015.636 5.636m12.728 12.728L5.636 5.636" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-32 bg-[#111] mt-20 text-center px-6 reveal">
+        <div class="max-w-3xl mx-auto">
+            <blockquote class="text-3xl md:text-4xl font-serif italic leading-snug mb-8">
+                "Rasa Asli Tradisi Sabah" bukan sekadar tagline kami, tetapi ia adalah pengalaman yang kami sajikan dalam setiap hidangan.
+            </blockquote>
+        </div>
+    </section>
+
+    <section class="py-40 text-center reveal">
+        <h2 class="text-5xl font-serif mb-10 italic">Alami Sendiri <span class="accent-orange not-italic">Keajaiban Api.</span></h2>
+        <a href="menu.html" class="inline-block bg-accent text-white px-12 py-4 rounded-full text-xs font-bold uppercase tracking-widest hover:bg-orange-600 transition-all duration-500 shadow-xl shadow-orange-900/40">Tempah Meja Anda</a>
+    </section>
+
+    <footer class="py-10 text-center border-t border-white/5 opacity-30 text-[10px] tracking-widest">
+        DESIGNED BY CODEXVIII &copy; 2026
+    </footer>
+
+    <script>
+        // Toggle Mobile Menu
+        function toggleMenu() {
+            const menu = document.getElementById('mobile-menu');
+            const overlay = document.getElementById('menu-overlay');
+            menu.classList.toggle('active');
+            overlay.classList.toggle('hidden');
+        }
+
+        // Smooth Reveal Logic
+        const observerOptions = { threshold: 0.1 };
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const video = document.getElementById('kunakTikTokVideo');
+            const button = document.getElementById('kunakAudioBtn');
+            const icon = document.getElementById('kunakAudioIcon');
+
+            if (video && button && icon) {
+                button.addEventListener('click', (e) => {
+                    e.stopPropagation(); 
+                    
+                    if (video.muted) {
+                        video.muted = false;
+                        icon.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />';
+                    } else {
+                        video.muted = true;
+                        icon.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18.364 18.364A9 9 0 005.636 5.636m12.728 12.728A9 9 0 015.636 5.636m12.728 12.728L5.636 5.636" />';
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html>
